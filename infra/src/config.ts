@@ -6,6 +6,7 @@ export type Config = {
   kayttooikeusTaskMemoryMiB: number;
   serviceProviderTaskCpu: number;
   serviceProviderTaskMemoryMiB: number;
+  disableServiceProviderDeployment: boolean;
   casVirkailijaUsesOwnOAuth2ClientId: boolean;
   otuvaDomain: string;
   opintopolkuHost: string;
@@ -30,6 +31,7 @@ const defaultConfig = {
   kayttooikeusTaskMemoryMiB: 4096,
   serviceProviderTaskCpu: 512,
   serviceProviderTaskMemoryMiB: 1024,
+  disableServiceProviderDeployment: false,
   casVirkailijaUsesOwnOAuth2ClientId: false,
   // service-provider should run only single instance because it contains in-memory state for SAML message identifiers
   serviceProviderCapacity: 1,
@@ -64,6 +66,7 @@ export function getConfig(): Config {
 
 export const hahtuva: Config = {
   ...defaultConfig,
+  disableServiceProviderDeployment: true,
   casVirkailijaUsesOwnOAuth2ClientId: true,
   otuvaDomain: "hahtuva.otuva.opintopolku.fi",
   opintopolkuHost: "hahtuvaopintopolku.fi",
@@ -80,6 +83,7 @@ export const hahtuva: Config = {
 
 export const dev: Config = {
   ...defaultConfig,
+  disableServiceProviderDeployment: false,
   casVirkailijaUsesOwnOAuth2ClientId: true,
   otuvaDomain: "dev.otuva.opintopolku.fi",
   opintopolkuHost: "untuvaopintopolku.fi",
@@ -99,6 +103,8 @@ export const dev: Config = {
 
 export const qa: Config = {
   ...defaultConfig,
+  disableServiceProviderDeployment: false,
+  casVirkailijaUsesOwnOAuth2ClientId: true,
   otuvaDomain: "qa.otuva.opintopolku.fi",
   opintopolkuHost: "testiopintopolku.fi",
   minCapacity: 2,

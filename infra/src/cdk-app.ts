@@ -83,15 +83,6 @@ class CdkApp extends cdk.App {
       bastion: appStack.bastion,
       ecsCluster: ecsStack.cluster,
     });
-    new ServiceProviderApplicationStack(
-      this,
-      prefix("ServiceProviderApplicationStack"),
-      {
-        ...stackProps,
-        bastion: appStack.bastion,
-        ecsCluster: ecsStack.cluster,
-      },
-    );
     new HakaMetadataCertificateValidityLeftInDaysLambdaStack(
       this,
       prefix("HakaMetadataCertificateValidityLeftInDaysLambda"),
@@ -101,7 +92,7 @@ class CdkApp extends cdk.App {
       },
     );
 
-    createHealthCheckStacks(this, alarmsToSlackLambda, [
+    const healthChecks = [
       {
         name: "Kayttooikeus",
         url: new URL(
@@ -120,13 +111,27 @@ class CdkApp extends cdk.App {
           `https://${config.opintopolkuHost}/cas-oppija/actuator/health`,
         ),
       },
-      {
+    ];
+
+    if (!config.disableServiceProviderDeployment) {
+      new ServiceProviderApplicationStack(
+        this,
+        prefix("ServiceProviderApplicationStack"),
+        {
+          ...stackProps,
+          bastion: appStack.bastion,
+          ecsCluster: ecsStack.cluster,
+        },
+      );
+      healthChecks.push({
         name: "ServiceProvider",
         url: new URL(
           `https://virkailija.${config.opintopolkuHost}/service-provider-app/buildversion.txt`,
         ),
-      },
-    ]);
+      });
+    }
+
+    createHealthCheckStacks(this, alarmsToSlackLambda, healthChecks);
   }
 }
 
