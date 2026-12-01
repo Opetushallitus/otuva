@@ -83,7 +83,7 @@ export const hahtuva: Config = {
 
 export const dev: Config = {
   ...defaultConfig,
-  disableServiceProviderDeployment: false,
+  disableServiceProviderDeployment: true,
   casVirkailijaUsesOwnOAuth2ClientId: true,
   otuvaDomain: "dev.otuva.opintopolku.fi",
   opintopolkuHost: "untuvaopintopolku.fi",
