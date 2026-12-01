@@ -6,6 +6,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import com.github.tomakehurst.wiremock.http.Cookie;
 import com.github.tomakehurst.wiremock.junit5.WireMockTest;
@@ -16,6 +17,7 @@ import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.system.CapturedOutput;
@@ -25,6 +27,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.net.URI;
@@ -34,10 +37,13 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.security.interfaces.RSAPrivateKey;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
 
 @Sql("/truncate_tables.sql")
 @Sql("/oauth2-client.sql")
@@ -49,6 +55,9 @@ public class RequestCallerFilterTest {
 
   @Value("${kayttooikeus.oauth2.privatekey}")
   private RSAPrivateKey privateKey;
+
+  @Autowired
+  private ObjectMapper objectMapper;
 
   @LocalServerPort
   private int port;
@@ -67,20 +76,29 @@ public class RequestCallerFilterTest {
   public void logsCallerHenkiloOidWhenCallerAuthenticatedWithOauth2(CapturedOutput output)
           throws Exception {
     var token = generateToken(oauth2ClientOid);
+    var userAgent = "RequestCallerFilterTest/" + UUID.randomUUID();
 
     var client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.ALWAYS).build();
 
     var request = HttpRequest.newBuilder()
             .uri(URI.create("http://localhost:" + port + "/s2s/canUserAccessUser"))
             .header("Authorization", "Bearer " + token)
+            .header("User-Agent", userAgent)
             .GET()
             .build();
 
-    var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+    client.send(request, HttpResponse.BodyHandlers.ofString());
 
-    System.out.println("response: " + response);
-
-    assertThat(output).contains("\"callerHenkiloOid\": \"1.2.246.562.24.43006465835\"");
+    var accessLog = await("OAuth2 request access log")
+            .pollDelay(Duration.ZERO)
+            .atMost(Duration.ofSeconds(5))
+            .until(() -> output.getOut().lines()
+                    .filter(line -> line.startsWith("{") && line.contains(userAgent))
+                    .map(objectMapper::readTree)
+                    .filter(log -> userAgent.equals(log.path("user-agent").stringValue(null)))
+                    .findFirst()
+                    .orElse(null), Objects::nonNull);
+    assertThat(accessLog.path("callerHenkiloOid").stringValue(null)).isEqualTo(oauth2ClientOid);
   }
 
   @Test
