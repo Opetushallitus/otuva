@@ -133,9 +133,9 @@ function run_playwright_tests {
   local params_for_playwright="$1"
   cd "$repo"/e2e-tests
   init_nodejs
-  npm_ci_if_needed
-  npx playwright install --with-deps
-  CI=true npx playwright test "$params_for_playwright"
+  pnpm_ci
+  pnpm exec playwright install --with-deps
+  CI=true pnpm exec playwright test "$params_for_playwright"
 }
 
 main "$@"
