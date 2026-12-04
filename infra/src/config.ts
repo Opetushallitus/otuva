@@ -103,7 +103,7 @@ export const dev: Config = {
 
 export const qa: Config = {
   ...defaultConfig,
-  disableServiceProviderDeployment: false,
+  disableServiceProviderDeployment: true,
   casVirkailijaUsesOwnOAuth2ClientId: true,
   otuvaDomain: "qa.otuva.opintopolku.fi",
   opintopolkuHost: "testiopintopolku.fi",
