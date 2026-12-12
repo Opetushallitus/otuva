@@ -1,4 +1,4 @@
-FROM amazoncorretto:25@sha256:ca5000ff757faaa44748b4fa89df65c62b97a1cc0ed98e56b39b6e1eda9d8abe AS build
+FROM amazoncorretto:25@sha256:168774a60dd6389732c9f99e04818cd9cd00985f26fd6b28f58dc15fdc336d76 AS build
 WORKDIR /app
 
 RUN yum install -y findutils && yum clean all
@@ -14,7 +14,7 @@ COPY lombok.config .
 COPY src ./src
 RUN ./gradlew clean build -x test
 
-FROM amazoncorretto:25@sha256:ca5000ff757faaa44748b4fa89df65c62b97a1cc0ed98e56b39b6e1eda9d8abe
+FROM amazoncorretto:25@sha256:168774a60dd6389732c9f99e04818cd9cd00985f26fd6b28f58dc15fdc336d76
 
 WORKDIR /app
 COPY services ./services
