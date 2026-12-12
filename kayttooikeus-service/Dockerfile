@@ -4,7 +4,7 @@ WORKDIR /app
 COPY . .
 RUN mvn clean package -s ./codebuild-mvn-settings.xml -DskipTests
 
-FROM amazoncorretto:21.0.13@sha256:9eb1adc70aa8efe5c731b2ab4f0988c43e9ce3ff4de746518f169f1089aa7b63
+FROM amazoncorretto:25.0.5@sha256:48056ca83c62b9b209dd854d76ed0f588753b1faa5304771e3c50c8c974a1eb7
 
 WORKDIR /app
 COPY --from=build /app/target/kayttooikeus.jar .
