@@ -94,7 +94,7 @@ class ContinousDeploymentStack extends cdk.Stack {
       legacyPrefix("ProdContinuousDeploymentPipeline"),
       connection,
       "prod",
-      { owner: "Opetushallitus", name: "otuva", branch: "OPHYPPALVELU-153-BANNER-BRANCH" },
+      { owner: "Opetushallitus", name: "otuva", branch: "green-qa" },
       dependencyManagement,
       props,
     );
