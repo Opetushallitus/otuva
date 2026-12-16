@@ -1,8 +1,8 @@
 #server.port: 8101
 
-host.cas-oppija: localhost:8081
+host.cas-oppija: localhost:18081
 cas.oppija.url: http://${host.cas-oppija}/cas-oppija
 cas.oppija.login: ${cas.oppija.url}/login
 
-mock-substance-service.cas-oppija.server-url: http://localhost:8081/cas-oppija
+mock-substance-service.cas-oppija.server-url: http://localhost:18081/cas-oppija
 mock-substance-service.cas-oppija.service-base-url: http://localhost:8180/mock-substance-service
