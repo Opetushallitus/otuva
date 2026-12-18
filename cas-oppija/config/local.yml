@@ -5,7 +5,7 @@ management.endpoint.auditevents.access: READ_ONLY
 management.endpoint.springWebflow.access: READ_ONLY
 management.endpoint.beans.access: READ_ONLY
 
-cas.server.name: http://localhost:8081
+cas.server.name: http://localhost:18081
 cas.server.prefix: ${cas.server.name}/cas-oppija
 cas.ticket.registry.jpa.url: ${spring.datasource.url}
 cas.tgc.secure: false
@@ -22,7 +22,7 @@ cas.authn.pac4j.saml[0].keystore-password: dummy
 cas.authn.pac4j.saml[0].private-key-password: dummy
 cas.authn.pac4j.saml[0].keystore-path: keycloak/localkeystore.jks
 # Remember to use the Client Id defined for the corresponding keycloak client as the service-provider-entity-id
-cas.authn.pac4j.saml[0].service-provider-entity-id: http://localhost:8081/cas-oppija
+cas.authn.pac4j.saml[0].service-provider-entity-id: http://localhost:18081/cas-oppija
 cas.authn.pac4j.saml[0].metadata.service-provider.file-system.location: keycloak/sp-metadata.xml
 cas.authn.pac4j.saml[0].metadata.identity-provider-metadata-path: http://localhost:8083/realms/test/protocol/saml/descriptor
 cas.authn.pac4j.saml[0].principal-id-attribute: nationalIdentificationNumber

@@ -12,7 +12,7 @@ kayttooikeus.jwt.issuer-uri: http://localhost:${server.port}/kayttooikeus-servic
 
 oppijanumerorekisteri.baseurl: http://localhost:8090/oppijanumerorekisteri-service
 
-host.cas-oppija: localhost:8081
+host.cas-oppija: localhost:18081
 cas.oppija.url: http://${host.cas-oppija}/cas-oppija
 cas.oppija.login: ${cas.oppija.url}/login
 
