@@ -1,4 +1,4 @@
-FROM amazoncorretto:25@sha256:168774a60dd6389732c9f99e04818cd9cd00985f26fd6b28f58dc15fdc336d76 AS build
+FROM amazoncorretto:25@sha256:83f7ed2ed55120ab949ab43830485527d0597e5e2c3d76b280a2bd432d12d18e AS build
 WORKDIR /app
 
 RUN yum install -y findutils && yum clean all
@@ -14,7 +14,7 @@ COPY src ./src
 RUN yum install -y findutils
 RUN ./gradlew clean build -x test
 
-FROM amazoncorretto:25@sha256:168774a60dd6389732c9f99e04818cd9cd00985f26fd6b28f58dc15fdc336d76
+FROM amazoncorretto:25@sha256:83f7ed2ed55120ab949ab43830485527d0597e5e2c3d76b280a2bd432d12d18e
 
 WORKDIR /app
 COPY services ./services
