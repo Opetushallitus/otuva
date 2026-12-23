@@ -11,12 +11,12 @@ function main {
 function run_prettier_check {
   cd "$repo/infra"
   init_nodejs
-  npm_ci_if_needed
-  npx prettier . --check
+  pnpm_ci
+  pnpm exec prettier . --check --ignore-path="$repo/.gitignore" --ignore-path="$repo/.prettierignore"
 
   cd "$repo/e2e-tests"
-  npm_ci_if_needed
-  npm run prettier
+  pnpm_ci
+  pnpm run prettier
 }
 
 main "$@"

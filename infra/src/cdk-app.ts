@@ -83,15 +83,6 @@ class CdkApp extends cdk.App {
       bastion: appStack.bastion,
       ecsCluster: ecsStack.cluster,
     });
-    new ServiceProviderApplicationStack(
-      this,
-      prefix("ServiceProviderApplicationStack"),
-      {
-        ...stackProps,
-        bastion: appStack.bastion,
-        ecsCluster: ecsStack.cluster,
-      },
-    );
     new HakaMetadataCertificateValidityLeftInDaysLambdaStack(
       this,
       prefix("HakaMetadataCertificateValidityLeftInDaysLambda"),
@@ -101,7 +92,7 @@ class CdkApp extends cdk.App {
       },
     );
 
-    createHealthCheckStacks(this, alarmsToSlackLambda, [
+    const healthChecks = [
       {
         name: "Kayttooikeus",
         url: new URL(
@@ -120,13 +111,27 @@ class CdkApp extends cdk.App {
           `https://${config.opintopolkuHost}/cas-oppija/actuator/health`,
         ),
       },
-      {
+    ];
+
+    if (!config.disableServiceProviderDeployment) {
+      new ServiceProviderApplicationStack(
+        this,
+        prefix("ServiceProviderApplicationStack"),
+        {
+          ...stackProps,
+          bastion: appStack.bastion,
+          ecsCluster: ecsStack.cluster,
+        },
+      );
+      healthChecks.push({
         name: "ServiceProvider",
         url: new URL(
           `https://virkailija.${config.opintopolkuHost}/service-provider-app/buildversion.txt`,
         ),
-      },
-    ]);
+      });
+    }
+
+    createHealthCheckStacks(this, alarmsToSlackLambda, healthChecks);
   }
 }
 
@@ -982,6 +987,8 @@ class CasVirkailijaApplicationStack extends cdk.Stack {
   ) {
     super(scope, id, props);
 
+    const config = getConfig();
+
     const vpc = ec2.Vpc.fromLookup(this, "Vpc", { vpcName: VPC_NAME });
 
     const heapDumpBucket = new s3.Bucket(
@@ -1087,14 +1094,20 @@ class CasVirkailijaApplicationStack extends cdk.Stack {
           "CasGauthSigningKey",
           "kayttooikeus",
         ),
-        serviceprovider_app_username_to_usermanagement: this.ssmSecret(
-          "AppUsernameToUserManagement",
-          "service-provider",
-        ),
-        serviceprovider_app_password_to_usermanagement: this.ssmSecret(
-          "AppPasswordToUserManagement",
-          "service-provider",
-        ),
+        ...(config.casVirkailijaUsesOwnOAuth2ClientId
+          ? {
+              cas_virkailija_oauth2_client_id: this.ssmSecret("Oauth2ClientId"),
+            }
+          : {
+              serviceprovider_app_username_to_usermanagement: this.ssmSecret(
+                "AppUsernameToUserManagement",
+                "service-provider",
+              ),
+              serviceprovider_app_password_to_usermanagement: this.ssmSecret(
+                "AppPasswordToUserManagement",
+                "service-provider",
+              ),
+            }),
         cas_virkailija_oauth2_client_secret:
           this.ssmSecret("Oauth2ClientSecret"),
         haka_keystore_base64: ecs.Secret.fromSecretsManager(
@@ -1142,7 +1155,6 @@ class CasVirkailijaApplicationStack extends cdk.Stack {
       ],
     });
 
-    const config = getConfig();
     const service = new ecs.FargateService(this, "Service", {
       cluster: props.ecsCluster,
       taskDefinition,

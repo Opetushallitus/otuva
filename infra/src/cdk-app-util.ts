@@ -216,20 +216,6 @@ class ContinousDeploymentPipelineStack extends cdk.Stack {
           ),
         }),
       );
-      testStage.addAction(
-        new codepipeline_actions.CodeBuildAction({
-          actionName: "TestServiceProvider",
-          input: sourceOutput,
-          project: makeTestProject(
-            this,
-            env,
-            "TestServiceProvider",
-            ["scripts/ci/run-tests-service-provider.sh"],
-            "corretto21",
-            dependencyManagement,
-          ),
-        }),
-      );
     }
 
     const deployProject = new codebuild.PipelineProject(
