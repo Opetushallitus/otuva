@@ -9,10 +9,10 @@ function main {
   init_nodejs
 
   cd "$repo/e2e-tests"
-  npm install
-  npx playwright install-deps
-  npx playwright install chromium
-  npx playwright test "$@"
+  pnpm ci
+  pnpm exec playwright install-deps
+  pnpm exec playwright install chromium
+  pnpm exec playwright test "$@"
 }
 
 function init_nodejs {
@@ -21,6 +21,7 @@ function init_nodejs {
   source "$repo/scripts/lib/nvm.sh"
   nvm use "${node_version}" || nvm install "${node_version}"
   set -o errexit
+  corepack enable
 }
 
 main "$@"

@@ -2,8 +2,8 @@
   "dependencies": {
     "@aws-cdk/aws-kinesisfirehose-alpha": "^2.162.1-alpha.0",
     "@aws-cdk/aws-kinesisfirehose-destinations-alpha": "^2.162.1-alpha.0",
-    "@aws-sdk/client-iam": "3.1161.0",
-    "@aws-sdk/client-sts": "3.1161.0",
+    "@aws-sdk/client-iam": "3.1186.0",
+    "@aws-sdk/client-sts": "3.1186.0",
     "@types/node": "24.19.4",
     "aws-cdk": "2.1149.0",
     "aws-cdk-lib": "2.278.0",
@@ -12,5 +12,6 @@
     "prettier": "3.9.10",
     "ts-node": "10.9.2",
     "typescript": "6.0.3"
-  }
+  },
+  "packageManager": "pnpm@12.21.0"
 }
