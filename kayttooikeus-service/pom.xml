@@ -30,7 +30,8 @@
         <maven.compiler.release>21</maven.compiler.release>
 
         <lombok.version>1.18.48</lombok.version>
-        <querydslVersion>5.6.4</querydslVersion>
+        <querydslJpaVersion>7.8.2</querydslJpaVersion>
+        <querydslVersion>7.8</querydslVersion>
     </properties>
 
     <repositories>
@@ -250,15 +251,7 @@
         <dependency>
             <groupId>io.github.openfeign.querydsl</groupId>
             <artifactId>querydsl-jpa</artifactId>
-            <classifier>jakarta</classifier>
-            <version>${querydslVersion}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.github.openfeign.querydsl</groupId>
-            <artifactId>querydsl-apt</artifactId>
-            <classifier>jakarta</classifier>
-            <version>${querydslVersion}</version>
-            <scope>provided</scope>
+            <version>${querydslJpaVersion}</version>
         </dependency>
         <dependency>
             <groupId>io.github.openfeign.querydsl</groupId>
@@ -315,10 +308,10 @@
                 <configuration>
                     <annotationProcessorPaths>
                         <path>
-                            <groupId>com.querydsl</groupId>
+                            <groupId>io.github.openfeign.querydsl</groupId>
                             <artifactId>querydsl-apt</artifactId>
-                            <version>5.1.0</version>
-                            <classifier>jakarta</classifier>
+                            <version>${querydslVersion}</version>
+                            <classifier>jpa</classifier>
                         </path>
                         <path>
                             <groupId>jakarta.persistence</groupId>
