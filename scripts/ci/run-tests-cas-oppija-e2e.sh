@@ -92,7 +92,7 @@ function start_cas_oppija {
   nohup ./gradlew --no-daemon run -Dcas.standalone.configurationFile=config/local.yml &
   cas_oppija_backend_pid=$!
 
-  wait_for_backend_to_be_healthy cas-oppija 8081
+  wait_for_backend_to_be_healthy cas-oppija 18081
 }
 
 function stop_cas_oppija {
