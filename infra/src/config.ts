@@ -123,6 +123,8 @@ export const qa: Config = {
 
 export const prod: Config = {
   ...defaultConfig,
+  disableServiceProviderDeployment: true,
+  casVirkailijaUsesOwnOAuth2ClientId: true,
   kayttooikeusTaskCpu: 2048,
   kayttooikeusTaskMemoryMiB: 4096,
   serviceProviderTaskCpu: 2048,
