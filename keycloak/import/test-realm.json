@@ -86,7 +86,7 @@
       "attributes" : { }
     } ],
     "client" : {
-      "http://localhost:8081/cas-oppija" : [ ],
+      "http://localhost:18081/cas-oppija" : [ ],
       "realm-management" : [ {
         "id" : "12510cb0-44d1-4734-94e1-cde0ad7ff9b7",
         "name" : "query-clients",
@@ -562,18 +562,18 @@
     "optionalClientScopes" : [ "address", "phone", "offline_access", "organization", "microprofile-jwt" ]
   }, {
     "id" : "ecc00f8d-88f1-4142-b877-ad5c14c7f0d1",
-    "clientId" : "http://localhost:8081/cas-oppija",
+    "clientId" : "http://localhost:18081/cas-oppija",
     "name" : "cas-oppija-keycloak",
     "description" : "",
-    "rootUrl" : "http://localhost:8081/cas-oppija",
+    "rootUrl" : "http://localhost:18081/cas-oppija",
     "adminUrl" : "",
-    "baseUrl" : "http://localhost:8081/cas-oppija",
+    "baseUrl" : "http://localhost:18081/cas-oppija",
     "surrogateAuthRequired" : false,
     "enabled" : true,
     "alwaysDisplayInConsole" : false,
     "clientAuthenticatorType" : "client-secret",
-    "redirectUris" : [ "http://localhost:8081/cas-oppija/*" ],
-    "webOrigins" : [ "http://localhost:8081" ],
+    "redirectUris" : [ "http://localhost:18081/cas-oppija/*" ],
+    "webOrigins" : [ "http://localhost:18081" ],
     "notBefore" : 0,
     "bearerOnly" : false,
     "consentRequired" : false,
@@ -586,7 +586,7 @@
     "protocol" : "saml",
     "attributes" : {
       "saml.force.post.binding" : "false",
-      "post.logout.redirect.uris" : "http://localhost:8081/cas-oppija/*",
+      "post.logout.redirect.uris" : "http://localhost:18081/cas-oppija/*",
       "saml.server.signature.keyinfo.ext" : "false",
       "realm_client" : "false",
       "saml.signing.certificate" : "MIIEtTCCAp0CBgGc9ojSxjANBgkqhkiG9w0BAQsFADAeMRwwGgYDVQQDDBNjYXMtb3BwaWphLWtleWNsb2FrMB4XDTI2MDMxNjEyMDMwN1oXDTI5MDMxNjEyMDQ0NlowHjEcMBoGA1UEAwwTY2FzLW9wcGlqYS1rZXljbG9hazCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAMvDFKk5qUCxQavJSZ+JPjRS4fp31Cy8UGcoaNbGqEk61dVJdQrXGN8DTuKiZ3sv9yUWITLtlHB8tdDB4ti2SY/6j7PFagbzGXNOyiQnXlkpOLAS4islBXCYGbIfMgZPClZnRdVfbudZm9hp20BMW+J2vFU6Mm3f8NxZdHwMdmtNn6El5iQDYXPO20QsJ7PRj7xzaMF/aIeXUQFIc0H/FJDexbExa+Fidflmb5Lkmm0/aPLc518RKkebEs9qqE6ukViMeN2lSSUaMpajw8hXECaMlmoVNh/4vb/hu6NbSLC89EECphVLAn1HXUnZxpB2SGOe/wWMuOJd2IikbzEY443wCZqf2fITjSJrMc4OxAZmrPTL1j0sIsrhVJJntTY1Zw7uT9uH+W7e17+p0XR8lLGEXQWJVx2iJV1rNZjo7E8OcgZu+Sb8wESsr1TDGO0VuF9UNICvVtjcOEuQDFAkN2a2ZtJfLTZ6DaEtyIZE06Cwf9SgpOOhu7Kc/vvDRi6G7shEuflcf7bc7LhILcBnxTKpX9X4EyPghTUkoUq5szkKmmnU23a6XqjiNUP1erI296blsic52S2TiPChIbpcLJCOVSyVgDxp4BF2dMaRlMVSVE8yLhcy1M2xG53A5KpJKBRthsuJ0snfvl0Jup/zHr6T93u9/VVAN4ALAkdBXuhTAgMBAAEwDQYJKoZIhvcNAQELBQADggIBABSXai041UOAq9rOTUaSpKHJjWrHYoAmFguclpUlFBFpFnoLwJ6YX0buSy0uZ6MCQX0iCZXZAItG8B6kedHjuLPZs9zRKy4OkChTdNyMjKB9c1jU8YJmOEnY5fCc8sYKAIlO8kdQUGkLV0WBWEsIV79v5P7HSEgwbyzB72d7YHyG8FUUuijOSILCGHU2TsYHItTiJfCHvqTGcMtfJNlPzTavkzaE9/PVOU7gz/p8d0WtnYycejJpidXJdGMQLHmGhNkSqbKlqNYpDmI8rlwhDpGXtvJeHrjJLefTk0QIHnLuLc3krxiTCB56Tm09XKDJot8bJiveytONCidekKrxLKC0EBfFcejqL/Lir7LB6nZBMeEzqSlqC2B8Ny4667Eis22AA1Ah3Rn4ss/E5uMjKps9tuS3YZTk9FAHxd8Ce6xukgVrKvs1SUoyx/lekzrJaktrP3ADi+nkZXVUme6Oa9dsV9AUVEDddPT0JFP+3VD1T8Ocs5wgxc0PhB+VPITnqXER6XO3JZ7LuHLQLg0kYa74HzGLEABloeMUtrDYQ3/yqBtq3XMXaMLUTabmMjma7wnU8lHkrxb3npJgdpKA53k6dQ3SsiQbkaC00sG4WXpfePSejFYc8+WNLc/i0eI64yOMNFwf7t5zh3xcfDCgEGuQejHCAV9u74myMJ+ogb0A",
@@ -597,13 +597,13 @@
       "saml.allow.ecp.flow" : "false",
       "saml.server.signature.keyinfo.xmlSigKeyInfoKeyNameTransformer" : "NONE",
       "saml.assertion.signature" : "false",
-      "saml_single_logout_service_url_post" : "http://localhost:8081/cas-oppija/login?client_name=cas-oppija-keycloak&logoutendpoint=true",
+      "saml_single_logout_service_url_post" : "http://localhost:18081/cas-oppija/login?client_name=cas-oppija-keycloak&logoutendpoint=true",
       "saml.encrypt" : "false",
-      "saml_assertion_consumer_url_post" : "http://localhost:8081/cas-oppija/login?client_name=cas-oppija-keycloak",
+      "saml_assertion_consumer_url_post" : "http://localhost:18081/cas-oppija/login?client_name=cas-oppija-keycloak",
       "saml.server.signature" : "true",
       "saml.artifact.binding.identifier" : "hiZPicG5UPvxeOIpOcOn17Na4jw=",
       "saml.artifact.binding" : "false",
-      "saml_single_logout_service_url_redirect" : "http://localhost:8081/cas-oppija/login?client_name=cas-oppija-keycloak&logoutendpoint=true",
+      "saml_single_logout_service_url_redirect" : "http://localhost:18081/cas-oppija/login?client_name=cas-oppija-keycloak&logoutendpoint=true",
       "quickLoginUsers" : "[{\"label\":\"testuser\",\"username\":\"testuser\",\"password\":\"password\"}]",
       "saml_force_name_id_format" : "false",
       "saml.authnstatement" : "true",
@@ -611,7 +611,7 @@
       "saml_name_id_format" : "transient",
       "saml.onetimeuse.condition" : "false",
       "saml_signature_canonicalization_method" : "http://www.w3.org/2001/10/xml-exc-c14n#",
-      "saml.metadataDescriptorUrl" : "http://host.docker.internal:8081/cas-oppija/sp/metadata"
+      "saml.metadataDescriptorUrl" : "http://host.docker.internal:18081/cas-oppija/sp/metadata"
     },
     "authenticationFlowBindingOverrides" : { },
     "fullScopeAllowed" : true,

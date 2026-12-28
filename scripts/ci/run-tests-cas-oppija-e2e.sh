@@ -92,7 +92,7 @@ function start_cas_oppija {
   nohup ./gradlew --no-daemon run -Dcas.standalone.configurationFile=config/local.yml &
   cas_oppija_backend_pid=$!
 
-  wait_for_backend_to_be_healthy cas-oppija 8081
+  wait_for_backend_to_be_healthy cas-oppija 18081
 }
 
 function stop_cas_oppija {
@@ -133,9 +133,9 @@ function run_playwright_tests {
   local params_for_playwright="$1"
   cd "$repo"/e2e-tests
   init_nodejs
-  npm_ci_if_needed
-  npx playwright install --with-deps
-  CI=true npx playwright test "$params_for_playwright"
+  pnpm_ci
+  pnpm exec playwright install --with-deps
+  CI=true pnpm exec playwright test "$params_for_playwright"
 }
 
 main "$@"

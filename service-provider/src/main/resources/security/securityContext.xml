@@ -89,7 +89,7 @@
         </property>
     </bean>
     <!-- <bean id="successRedirectHandler" class="org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler"> 
-        <property name="defaultTargetUrl" value="http://localhost:8081/web/guest/home" 
+        <property name="defaultTargetUrl" value="http://localhost:18081/web/guest/home"
         /> <property name="targetUrlParameter" value="redirect" /> </bean> -->
     <!-- Use the following for interpreting RelayState coming from unsolicited 
         response as redirect URL: <bean id="successRedirectHandler" class="org.springframework.security.saml.SAMLRelayStateSuccessHandler"> 

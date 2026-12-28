@@ -6,7 +6,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.core.types.dsl.Expressions;
 import com.querydsl.jpa.JPAExpressions;
-import com.querydsl.jpa.JPQLQuery;
+import com.querydsl.jpa.JPQLSubQuery;
 import fi.vm.sade.kayttooikeus.dto.KayttoOikeudenTila;
 import fi.vm.sade.kayttooikeus.enumeration.KayttooikeusRooli;
 import fi.vm.sade.kayttooikeus.model.*;
@@ -70,7 +70,7 @@ public class AnomusCriteria {
             if (Boolean.TRUE.equals(this.adminView)) {
                 QKayttoOikeusRyhma qAdminViewKor = new QKayttoOikeusRyhma("adminViewKor");
                 QKayttoOikeus qAdminViewKo = new QKayttoOikeus("adminViewKo");
-                JPQLQuery<KayttoOikeusRyhma> adminViewSubquery = JPAExpressions.select(qAdminViewKor)
+                JPQLSubQuery<KayttoOikeusRyhma> adminViewSubquery = JPAExpressions.select(qAdminViewKor)
                         .from(qAdminViewKor)
                         .join(qAdminViewKor.kayttoOikeus, qAdminViewKo)
                         .where(qAdminViewKo.rooli.eq(KayttooikeusRooli.VASTUUKAYTTAJAT.getName()));
